@@ -1,12 +1,10 @@
-name: Mirror to Azure DevOps
+name: Sync to Azure DevOps
 
 on:
   push:
     branches:
-      - '**'   # mirror all branches; narrow this if you only want e.g. main
-    tags:
-      - '**'
-  workflow_dispatch:  # allows manual runs from the Actions tab
+      - '**'          # sync every branch; change to just 'main' if you only want main synced
+  workflow_dispatch:    # adds a "Run workflow" button so you can trigger it manually to test
 
 jobs:
   mirror:
@@ -15,18 +13,12 @@ jobs:
       - name: Checkout full history
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0   # full history, needed for a true mirror
-          # If you use git submodules, also add: submodules: recursive
+          fetch-depth: 0   # required — without this, only the latest commit is fetched, breaking mirror push
 
       - name: Push mirror to Azure DevOps
-        env:
-          AZURE_DEVOPS_PAT: ${{ secrets.AZURE_DEVOPS_PAT }}
-          AZURE_DEVOPS_REPO_URL: ${{ secrets.AZURE_DEVOPS_REPO_URL }}
         run: |
-          # Strip the scheme so we can inject credentials
-          REPO_URL_NO_SCHEME="${AZURE_DEVOPS_REPO_URL#https://}"
-          AUTH_URL="https://anything:${AZURE_DEVOPS_PAT}@${REPO_URL_NO_SCHEME}"
-
-          git remote add azure "$AUTH_URL"
+          git remote add azure https://${AZURE_PAT}@dev.azure.com/junemphahlele0958/PersonalPortfolio/_git/portfolio-web-frontend
           git push azure --all --force
           git push azure --tags --force
+        env:
+          AZURE_PAT: ${{ secrets.AZURE_DEVOPS_PAT }}
