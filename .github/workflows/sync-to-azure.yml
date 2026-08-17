@@ -1,0 +1,32 @@
+name: Mirror to Azure DevOps
+
+on:
+  push:
+    branches:
+      - '**'   # mirror all branches; narrow this if you only want e.g. main
+    tags:
+      - '**'
+  workflow_dispatch:  # allows manual runs from the Actions tab
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history, needed for a true mirror
+          # If you use git submodules, also add: submodules: recursive
+
+      - name: Push mirror to Azure DevOps
+        env:
+          AZURE_DEVOPS_PAT: ${{ secrets.AZURE_DEVOPS_PAT }}
+          AZURE_DEVOPS_REPO_URL: ${{ secrets.AZURE_DEVOPS_REPO_URL }}
+        run: |
+          # Strip the scheme so we can inject credentials
+          REPO_URL_NO_SCHEME="${AZURE_DEVOPS_REPO_URL#https://}"
+          AUTH_URL="https://anything:${AZURE_DEVOPS_PAT}@${REPO_URL_NO_SCHEME}"
+
+          git remote add azure "$AUTH_URL"
+          git push azure --all --force
+          git push azure --tags --force
