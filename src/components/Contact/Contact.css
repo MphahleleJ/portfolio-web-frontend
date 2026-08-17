@@ -1,0 +1,178 @@
+#contactPage {
+    overflow: hidden;
+    width: 100vw;
+    max-width: 65rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin: 0 auto;
+}
+
+.contactPageTitle{
+    font-size: 3rem;
+    font-weight: 600;
+    padding-top: 3rem;
+    margin-bottom: 1.5rem;
+
+}
+
+.testimonialsDescription{
+    font-weight: 400;
+    font-size: 0.9rem;
+    max-width: 50rem;
+    padding: 0 2rem;
+}
+
+.testimonials{
+    margin: 1.5rem;
+    width: 100vw;
+    max-width: 80%;
+    text-align: left;
+}
+
+.testimonialBar{
+    display: flex;
+    margin: 1rem;
+    padding: 1.5rem 2rem;
+    border-radius: 0.5rem;
+    background:rgb(50,50,50);
+
+}
+
+.testimonialBarImg
+{
+    object-fit: cover;
+    height: 3rem;
+    width: 3rem;
+    margin-right:2rem;
+    flex-wrap: wrap;
+}
+.testimonialBarText>p {
+    font-size:0.9rem;
+    font-weight:200;
+}
+
+@media screen and (max-width:720px) {
+    .testimonialBarText>p {
+        font-size:2vw;
+    }
+}
+@media screen and (max-width:480px) {
+    .testimonialBarText>p {
+        font-size:2vw;
+       
+    }
+    .testimonialBarImg{
+        height: 2.25rem;
+        width: 2.25rem;
+    }
+    .testimonialBarText>h2{
+        font-size:5vw;
+    }
+
+}
+
+.contactDescription{
+    padding:1rem;
+    font-size: medium;
+    font-weight: 300;
+}
+
+.contactForm{
+    margin: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 90vw;
+    max-width: 60rem;
+}
+
+.name, .email, .txtMsg{
+    font-size: medium;
+    width: 100%;
+    max-width: 40rem;
+    margin:0.5rem;
+    padding:0.5rem 1rem;
+    color: white;
+    border:none;
+    border-radius: 0.5rem;
+    background:rgb(50,50,50);
+
+}
+
+.submitBtn{
+    background:white;
+    border: none;
+    border-radius: 0.5rem;
+    margin:2rem;
+    padding:0.75rem 3.5rem;
+}
+.links{
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.link{
+    object-fit: cover;
+    height: 3rem;
+    width: 3rem;
+    margin:0 0.75rem;
+}
+
+
+.testimonial-details{
+    display: flex;
+    margin: 1rem;
+    padding: 1.5rem 2rem;
+    border-radius: 0.5rem;
+    background:rgb(50,50,50);
+
+}
+
+.successMsg {
+   width: 100%;
+   max-width: 60rem;
+   margin: 1rem auto;
+   padding: 12px;
+   border-radius: 6px;
+   background-color: #d4edda;
+   border: 1px solid #c3e6cb;
+   color: #155724;
+   text-align: center;
+   font-weight: 500;
+}
+
+.errorMsg {
+   width: 100%;
+   max-width: 60rem;
+   margin: 1rem auto;
+   padding: 12px;
+   border-radius: 6px;
+   background-color: #f8d7da;
+   border: 1px solid #f5c6cb;
+   color: #721c24;
+   text-align: center;
+   font-weight: 500;
+}
+
+.captchaBox {
+   margin: 15px 0;
+   display: flex;
+   flex-direction: column;
+   gap: 8px;
+}
+
+.captchaBox label {
+   font-weight: 500;
+   color: #ffff11;
+}
+
+.captchaBox input {
+   padding: 10px;
+   border-radius: 5px;
+   border: 1px solid #f4ecec;
+   background-color: white;
+}
